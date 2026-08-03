@@ -83,7 +83,7 @@ export function PlayerSearch({
       </div>
 
       {open && term.trim().length >= 2 ? (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto border border-primary/30 bg-surface-lowest/95 backdrop-blur-md">
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto border border-primary/40 bg-[#0d0d0d] shadow-2xl">
           {mutation.isError ? (
             <p className="p-md font-mono text-[11px] uppercase tracking-widest text-primary">
               Data link error — retry query
