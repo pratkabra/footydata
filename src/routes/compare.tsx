@@ -17,9 +17,8 @@ const dossierQuery = (id: number) =>
   });
 
 export const Route = createFileRoute("/compare")({
-  validateSearch: (search: Record<string, unknown>): { ids?: string } => ({
-    ids: typeof search['ids'] === "string" ? search['ids'] : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { ids?: string } =>
+    typeof search['ids'] === "string" && search['ids'] ? { ids: search['ids'] } : {},
   head: () => ({
     meta: [
       { title: "Compare Players Head-to-Head — Analyst Pro" },
