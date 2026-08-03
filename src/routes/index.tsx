@@ -67,7 +67,7 @@ function Dashboard() {
         </div>
       </section>
 
-      <section className="mx-auto mt-md max-w-[1280px] px-gutter">
+      <section className="relative z-30 mx-auto mt-md max-w-[1280px] px-gutter">
         <Panel className="p-lg shadow-2xl">
           <PlayerSearch />
         </Panel>
