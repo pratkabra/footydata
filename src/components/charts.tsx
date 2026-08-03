@@ -64,6 +64,7 @@ export function AttributeRadar({
             fill={SERIES_COLORS[i % SERIES_COLORS.length]}
             fillOpacity={0.22}
             strokeWidth={2}
+            isAnimationActive={false}
           />
         ))}
         <Tooltip contentStyle={tooltipStyle} />
@@ -100,6 +101,7 @@ export function TrendChart({ data, metric }: { data: TrendPoint[]; metric: Trend
           strokeWidth={2}
           dot={{ r: 3, fill: "var(--color-chart-1)" }}
           activeDot={{ r: 5 }}
+          isAnimationActive={false}
         />
       </LineChart>
     </ResponsiveContainer>
