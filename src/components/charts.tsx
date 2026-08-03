@@ -37,11 +37,12 @@ export function AttributeRadar({
   height?: number;
 }) {
   const axes = series[0]?.data.map((p) => p.axis) ?? [];
+  // Recharts treats dots in dataKey as nested paths, so use index-based keys.
   const merged = axes.map((axis) => {
     const row: Record<string, string | number> = { axis };
-    for (const s of series) {
-      row[s.name] = s.data.find((p) => p.axis === axis)?.value ?? 0;
-    }
+    series.forEach((s, i) => {
+      row[`s${i}`] = s.data.find((p) => p.axis === axis)?.value ?? 0;
+    });
     return row;
   });
 
@@ -58,7 +59,7 @@ export function AttributeRadar({
           <Radar
             key={s.name}
             name={s.name}
-            dataKey={s.name}
+            dataKey={`s${i}`}
             stroke={SERIES_COLORS[i % SERIES_COLORS.length]}
             fill={SERIES_COLORS[i % SERIES_COLORS.length]}
             fillOpacity={0.22}
