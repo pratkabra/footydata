@@ -53,17 +53,17 @@ export function buildRadar(s: SeasonSummary): RadarPoint[] {
   return [
     {
       axis: "PASSING",
-      value: Math.round(cap(s.passesPer90, 80) * 0.5 + clamp(s.passAccuracy) * 0.5),
+      value: Math.round(cap(s.passesPer90, 55) * 0.5 + clamp(s.passAccuracy) * 0.5),
     },
     {
       axis: "SHOOTING",
-      value: Math.round(cap(s.goalsPer90, 0.9) * 0.6 + cap(s.shotsPer90, 4.5) * 0.4),
+      value: Math.round(cap(s.goalsPer90, 0.7) * 0.6 + cap(s.shotsPer90, 3.5) * 0.4),
     },
-    { axis: "PHYSICAL", value: Math.round(cap(s.duelsWonPer90, 10)) },
-    { axis: "DEFENSE", value: Math.round(cap(s.tacklesPer90, 6)) },
+    { axis: "PHYSICAL", value: Math.round(cap(s.duelsWonPer90, 8)) },
+    { axis: "DEFENSE", value: Math.round(cap(s.tacklesPer90, 4)) },
     {
       axis: "DRIBBLING",
-      value: Math.round(cap(s.dribblesPer90, 4) * 0.7 + cap(s.touchesPer90, 90) * 0.3),
+      value: Math.round(cap(s.dribblesPer90, 2.5) * 0.7 + cap(s.touchesPer90, 60) * 0.3),
     },
   ];
 }
