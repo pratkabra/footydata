@@ -1,24 +1,219 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { queryOptions, useQuery } from "@tanstack/react-query";
+import { Activity, BarChart3, GitCompareArrows, Goal, Handshake, Target, Zap } from "lucide-react";
+import { AppShell } from "@/components/app-shell";
+import { ErrorBlock, LoadingBlock, Panel, SectionLabel, StatTile } from "@/components/hud";
+import { PlayerSearch } from "@/components/player-search";
+import { getPlayerDossier, getTrendingPlayers } from "@/lib/players.functions";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+const trendingQuery = queryOptions({
+  queryKey: ["trending"],
+  queryFn: () => getTrendingPlayers(),
+  staleTime: 5 * 60_000,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const featuredQuery = queryOptions({
+  queryKey: ["dossier", 4374],
+  queryFn: () => getPlayerDossier({ data: { id: 4374 } }),
+  staleTime: 5 * 60_000,
+});
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Analyst Pro — Football Intelligence & Player Analytics" },
+      {
+        name: "description",
+        content:
+          "Search 90,000+ footballers with fuzzy matching, inspect per-90 performance dossiers and compare players side by side on live match data.",
+      },
+      { property: "og:title", content: "Analyst Pro — Football Intelligence Terminal" },
+      {
+        property: "og:description",
+        content:
+          "Live football player analytics: fuzzy search, radar profiles, form trends and multi-player comparison.",
+      },
+    ],
+  }),
+  component: Dashboard,
+});
+
+function Dashboard() {
+  const trending = useQuery(trendingQuery);
+  const featured = useQuery(featuredQuery);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <AppShell>
+      <section className="relative mx-auto max-w-[1280px] border-l border-r border-outline-variant/10 px-gutter pb-lg pt-xl">
+        <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+        <div className="flex flex-col justify-between gap-md md:flex-row md:items-end">
+          <div className="min-w-0">
+            <SectionLabel>System Status: Active</SectionLabel>
+            <h1 className="font-display text-4xl font-black uppercase italic tracking-tight text-on-surface md:text-5xl">
+              Football Analytics
+            </h1>
+            <p className="mt-1 font-mono text-sm uppercase tracking-wider text-on-surface-variant/60">
+              Professional Intelligence &amp; Performance Analysis Node v2.4.0
+            </p>
+          </div>
+          <div className="hidden text-right md:block">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-primary/40">
+              Live Feed: BSD_SPORTS_V2
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-primary/40">
+              Index: 92,365 Personnel
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-md max-w-[1280px] px-gutter">
+        <Panel className="p-lg shadow-2xl">
+          <PlayerSearch />
+        </Panel>
+      </section>
+
+      <section className="mx-auto mt-lg max-w-[1280px] px-gutter">
+        <div className="grid grid-cols-1 gap-lg md:grid-cols-2">
+          <Link
+            to="/compare"
+            className="glass-panel group flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent transition-all hover:border-b-primary hover:bg-primary-container/10"
+          >
+            <GitCompareArrows className="h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+            <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-on-surface">
+              Compare Players
+            </span>
+            <span className="font-mono text-[9px] text-primary/40">DUAL_NODE_EVALUATION</span>
+          </Link>
+          <div className="glass-panel flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent opacity-60">
+            <BarChart3 className="h-8 w-8 text-primary" />
+            <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-on-surface">
+              League Stats
+            </span>
+            <span className="font-mono text-[9px] text-primary/40">MACRO_DATA_HARVEST</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-xl max-w-[1280px] px-gutter pb-xl">
+        <div className="grid grid-cols-1 gap-lg lg:grid-cols-12">
+          <Panel className="overflow-hidden lg:col-span-4">
+            {featured.isPending ? <LoadingBlock label="Loading featured node" /> : null}
+            {featured.isError ? (
+              <ErrorBlock message="Featured profile unavailable" onRetry={() => featured.refetch()} />
+            ) : null}
+            {featured.data ? (
+              <>
+                <div className="relative h-[120px] overflow-hidden bg-gradient-to-br from-primary-container/40 to-black">
+                  <div className="data-viz-bg absolute inset-0 opacity-20" />
+                </div>
+                <div className="relative px-lg pb-lg">
+                  <div className="relative z-10 -mt-[60px] flex h-[120px] w-[120px] items-center justify-center border border-primary/50 bg-black shadow-[0_0_20px_rgba(255,59,59,0.2)]">
+                    <span className="font-display text-4xl font-black text-primary">
+                      {featured.data.player.short_name?.slice(0, 2).toUpperCase() ?? "??"}
+                    </span>
+                  </div>
+                  <div className="mt-md">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                      ID: {featured.data.player.id} / {featured.data.player.position ?? "N/A"}
+                    </span>
+                    <h3 className="font-display text-2xl font-black uppercase italic text-on-surface">
+                      {featured.data.player.name}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs uppercase tracking-widest text-primary/70">
+                      {featured.data.player.team_name ?? "FREE_AGENT"} /{" "}
+                      {featured.data.player.specific_position ?? "N/A"}
+                    </p>
+                    <Link
+                      to="/player/$playerId"
+                      params={{ playerId: String(featured.data.player.id) }}
+                      className="mt-lg block w-full border border-primary/40 py-3 text-center font-mono text-xs uppercase tracking-[0.3em] text-primary transition-colors hover:bg-primary/10"
+                    >
+                      Initialize Profile
+                    </Link>
+                  </div>
+                </div>
+              </>
+            ) : null}
+          </Panel>
+
+          <div className="lg:col-span-8">
+            {featured.data ? (
+              <>
+                <div className="grid grid-cols-2 gap-lg lg:grid-cols-4">
+                  <StatTile
+                    label="Goals"
+                    value={String(featured.data.summary.goals)}
+                    icon={<Goal className="h-3 w-3 text-primary" />}
+                  />
+                  <StatTile
+                    label="Assists"
+                    value={String(featured.data.summary.assists)}
+                    icon={<Handshake className="h-3 w-3 text-primary" />}
+                  />
+                  <StatTile
+                    label="Pass Acc %"
+                    value={featured.data.summary.passAccuracy.toFixed(1)}
+                    icon={<Target className="h-3 w-3 text-primary" />}
+                  />
+                  <StatTile
+                    label="xG"
+                    value={featured.data.summary.xg.toFixed(2)}
+                    icon={<Activity className="h-3 w-3 text-primary" />}
+                  />
+                </div>
+                <div className="mt-lg flex items-start gap-3 border border-primary/20 bg-primary-container/10 p-md">
+                  <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <p className="font-mono text-xs leading-relaxed text-on-surface-variant/80">
+                    <span className="font-bold text-primary">ANALYSIS:</span>{" "}
+                    {featured.data.summary.appearances} logged appearances ·{" "}
+                    {featured.data.summary.avgRating.toFixed(2)} average match rating ·{" "}
+                    {featured.data.summary.keyPassesPer90.toFixed(2)} key passes per 90.
+                  </p>
+                </div>
+              </>
+            ) : null}
+
+            <Panel className="mt-lg" bracket={false}>
+              <div className="flex items-center justify-between border-b border-outline-variant/40 px-lg py-md">
+                <h2 className="font-mono text-sm font-bold uppercase tracking-[0.2em]">
+                  Trending Personnel
+                </h2>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-primary/50">
+                  TOP_ROSTER
+                </span>
+              </div>
+              {trending.isPending ? <LoadingBlock label="Indexing roster" /> : null}
+              {trending.isError ? (
+                <ErrorBlock message="Roster feed offline" onRetry={() => trending.refetch()} />
+              ) : null}
+              <ul className="divide-y divide-outline-variant/20">
+                {(trending.data ?? []).map((player) => (
+                  <li key={player.id}>
+                    <Link
+                      to="/player/$playerId"
+                      params={{ playerId: String(player.id) }}
+                      className="flex items-center justify-between gap-4 px-lg py-3 transition-colors hover:bg-primary/5"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate font-display text-sm font-bold uppercase text-on-surface">
+                          {player.name}
+                        </span>
+                        <span className="block truncate font-mono text-[10px] uppercase tracking-widest text-on-surface-variant/50">
+                          {player.team_name ?? "FREE_AGENT"}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-mono text-[10px] text-primary/60">
+                        {player.specific_position ?? player.position ?? "—"}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          </div>
+        </div>
+      </section>
+    </AppShell>
   );
 }
