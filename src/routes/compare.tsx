@@ -18,7 +18,9 @@ const dossierQuery = (id: number) =>
 
 export const Route = createFileRoute("/compare")({
   validateSearch: (search: Record<string, unknown>): { ids?: string } =>
-    typeof search['ids'] === "string" && search['ids'] ? { ids: search['ids'] } : {},
+    search['ids'] !== undefined && search['ids'] !== null && search['ids'] !== ""
+      ? { ids: String(search['ids']) }
+      : {},
   head: () => ({
     meta: [
       { title: "Compare Players Head-to-Head — Analyst Pro" },
@@ -56,7 +58,7 @@ function ComparePage() {
   const { ids } = Route.useSearch() as { ids?: string };
   const navigate = useNavigate();
 
-  const idList: number[] = (ids ?? "")
+  const idList: number[] = String(ids ?? "")
     .split(",")
     .map((v: string) => Number(v))
     .filter((v: number) => Number.isFinite(v) && v > 0)
