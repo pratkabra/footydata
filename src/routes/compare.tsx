@@ -54,22 +54,27 @@ const rows: Row[] = [
 ];
 
 function ComparePage() {
-  const { ids } = Route.useSearch();
+  const { ids } = Route.useSearch() as { ids: string };
   const navigate = useNavigate();
 
-  const idList = ids
+  const idList: number[] = ids
     .split(",")
-    .map((v) => Number(v))
-    .filter((v) => Number.isFinite(v) && v > 0)
+    .map((v: string) => Number(v))
+    .filter((v: number) => Number.isFinite(v) && v > 0)
     .slice(0, 3);
 
   const setIds = (next: number[]) =>
     navigate({ to: "/compare", search: { ids: next.join(",") } });
 
-  const queries = useQueries({ queries: idList.map((id) => dossierQuery(id)) });
+  const queries = useQueries({ queries: idList.map((id: number) => dossierQuery(id)) }) as {
+    data?: PlayerDossier;
+    isPending: boolean;
+    isError: boolean;
+  }[];
   const loaded = queries
     .map((q) => q.data)
     .filter((d): d is PlayerDossier => Boolean(d));
+
 
   const isPending = queries.some((q) => q.isPending);
   const failed = queries.some((q) => q.isError);
