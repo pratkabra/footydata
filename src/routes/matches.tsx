@@ -159,7 +159,6 @@ function matchStats(group: PositionGroup, m: FormMatchDetail): [string, string][
 }
 
 function MatchCard({ match, group, index }: { match: FormMatchDetail; group: PositionGroup; index: number }) {
-  const teamName = match.home ? null : null; // resolved via entry.home + opponent only
   return (
     <Panel bracket={false} className="p-lg">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -195,9 +194,8 @@ function MatchCard({ match, group, index }: { match: FormMatchDetail; group: Pos
             </p>
           </div>
         ))}
-      </div>
-      {teamName}
-    </Panel>
+          </div>
+        </Panel>
   );
 }
 
