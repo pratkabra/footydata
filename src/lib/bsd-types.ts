@@ -151,21 +151,28 @@ export type PlayerDossier = {
   percentiles: PercentileRow[];
 };
 
-export type MatchEvent = {
-  id: number;
+export type FormGridEntry = {
+  eventId: number;
   date: string;
-  status: string;
-  homeTeam: string;
-  awayTeam: string;
-  homeScore: number | null;
-  awayScore: number | null;
+  opponent: string;
+  home: boolean;
+  scoreFor: number | null;
+  scoreAgainst: number | null;
+  result: "W" | "D" | "L" | null;
+  minutes: number;
+  rating: number | null;
+};
+
+export type FormMatchDetail = FormGridEntry & {
   round: number | null;
-  leagueId: number | null;
-  h2h: {
-    total: number;
-    homeWins: number;
-    draws: number;
-    awayWins: number;
-    avgGoals: number;
-  } | null;
+  stat: MatchStat;
+};
+
+export type PlayerForm = {
+  player: PlayerWithTeam;
+  positionGroup: PositionGroup;
+  /** Oldest → newest, for the season form grid. */
+  grid: FormGridEntry[];
+  /** Newest first, full stat lines for the detail cards. */
+  recent: FormMatchDetail[];
 };
