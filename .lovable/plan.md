@@ -8,9 +8,10 @@ Replace the global fixtures/results feed with a player-centric match log: pick o
 New file `src/lib/form.functions.ts` (thin server-function wrapper):
 - Input: player ID.
 - Fetches the player + their match stats (stats API returns newest-first — verified against live data).
-- Filters out 0-minute appearances (unused sub), takes the 5 most recent.
-- Resolves each match's event details (date, home/away team, score, round) via `/events/{id}/` in parallel, with the same caching pattern as `fetchTeamName`.
-- Returns: player info, position group (GK / DEF / MID / FWD), and 5 match entries (event details + full stat line).
+- Filters out 0-minute appearances (unused sub).
+- Takes up to the 40 most recent played matches for the season form grid; the 5 most recent also carry the full stat line for the detail cards.
+- Resolves each match's event details (date, home/away team, score, round) via `/events/{id}/` in parallel, with an in-memory cache like `fetchTeamName`.
+- Returns: player info, position group (GK / DEF / MID / FWD), grid entries (date, opponent, score, minutes, rating), and the 5 detailed match entries.
 
 `src/lib/bsd.server.ts` gains a small `fetchEvent(id)` helper with an in-memory cache.
 
@@ -19,9 +20,10 @@ New file `src/lib/form.functions.ts` (thin server-function wrapper):
 - Terminal-style player search at top (reuses the existing `PlayerSearch` component with fuzzy matching).
 - Selected player stored in the URL (`?player=<id>`) so the view is shareable and loads via the route loader.
 - Player header strip: name, team, position.
-- Five match cards, each showing:
+- **Season form grid** (inspired by the episode-tracker reference): one small tile per match, up to 40, ordered oldest → newest. Tile color encodes the match rating (muted = poor/no rating → bright primary = outstanding, with a distinct accent for elite ≥ 8.5). Hovering a tile shows a tooltip with date, opponent, score, minutes and rating. The 5 newest tiles get a highlight ring tying them to the detail cards below.
+- **Five detailed match cards** (the 5 most recent), each showing:
   - Date, round, matchup (player's team highlighted), final score
-  - Minutes played + a prominent rating badge (color-coded: green ≥ 7.5, amber ≥ 6.5, red below)
+  - Minutes played + a prominent rating badge
   - A stat grid that adapts to position:
     - **GK:** saves, goals conceded, save %, goals prevented, long-ball accuracy, high claims
     - **DEF:** tackles won, interceptions, clearances, duels won, aerials won, pass accuracy
