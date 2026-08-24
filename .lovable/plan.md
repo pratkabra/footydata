@@ -8,9 +8,10 @@ Replace the global fixtures/results feed with a player-centric match log: pick o
 New file `src/lib/form.functions.ts` (thin server-function wrapper):
 - Input: player ID.
 - Fetches the player + their match stats (stats API returns newest-first — verified against live data).
-- Filters out 0-minute appearances (unused sub), takes the 5 most recent.
-- Resolves each match's event details (date, home/away team, score, round) via `/events/{id}/` in parallel, with the same caching pattern as `fetchTeamName`.
-- Returns: player info, position group (GK / DEF / MID / FWD), and 5 match entries (event details + full stat line).
+- Filters out 0-minute appearances (unused sub).
+- Takes up to the 40 most recent played matches for the season form grid; the 5 most recent also carry the full stat line for the detail cards.
+- Resolves each match's event details (date, home/away team, score, round) via `/events/{id}/` in parallel, with an in-memory cache like `fetchTeamName`.
+- Returns: player info, position group (GK / DEF / MID / FWD), grid entries (date, opponent, score, minutes, rating), and the 5 detailed match entries.
 
 `src/lib/bsd.server.ts` gains a small `fetchEvent(id)` helper with an in-memory cache.
 
