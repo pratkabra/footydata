@@ -116,14 +116,13 @@ function Dashboard() {
           </Link>
           <Link
             to="/matches"
-            search={{ status: "upcoming", page: 0 }}
             className="glass-panel group flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent transition-all hover:border-b-primary hover:bg-primary-container/10"
           >
             <CalendarDays className="h-8 w-8 text-primary transition-transform group-hover:scale-110" />
             <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-on-surface">
-              Match Centre
+              Match Log
             </span>
-            <span className="font-mono text-[9px] text-primary/40">FIXTURE_FEED</span>
+            <span className="font-mono text-[9px] text-primary/40">PLAYER_FORM_TRACKER</span>
           </Link>
         </div>
       </section>
