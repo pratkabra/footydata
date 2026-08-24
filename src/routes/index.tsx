@@ -1,10 +1,39 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useQuery } from "@tanstack/react-query";
-import { Activity, BarChart3, GitCompareArrows, Goal, Handshake, Target, Zap } from "lucide-react";
+import {
+  Axe,
+  CalendarDays,
+  Crosshair,
+  Eraser,
+  GitCompareArrows,
+  Goal,
+  Handshake,
+  Send,
+  Shield,
+  ShieldCheck,
+  Swords,
+  Trophy,
+  Zap,
+} from "lucide-react";
+import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import { ErrorBlock, LoadingBlock, Panel, SectionLabel, StatTile } from "@/components/hud";
 import { PlayerSearch } from "@/components/player-search";
 import { getPlayerDossier, getTrendingPlayers } from "@/lib/players.functions";
+import { kpiTiles } from "@/lib/stats";
+
+const tileIcons: Record<string, ReactNode> = {
+  apps: <Trophy className="h-3 w-3 text-primary" />,
+  goals: <Goal className="h-3 w-3 text-primary" />,
+  assists: <Handshake className="h-3 w-3 text-primary" />,
+  xg: <Crosshair className="h-3 w-3 text-primary" />,
+  savePct: <Shield className="h-3 w-3 text-primary" />,
+  prevented: <ShieldCheck className="h-3 w-3 text-primary" />,
+  longKick: <Send className="h-3 w-3 text-primary" />,
+  duels: <Swords className="h-3 w-3 text-primary" />,
+  tackles: <Axe className="h-3 w-3 text-primary" />,
+  clearances: <Eraser className="h-3 w-3 text-primary" />,
+};
 
 const trendingQuery = queryOptions({
   queryKey: ["trending"],
@@ -85,13 +114,17 @@ function Dashboard() {
             </span>
             <span className="font-mono text-[9px] text-primary/40">DUAL_NODE_EVALUATION</span>
           </Link>
-          <div className="glass-panel flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent opacity-60">
-            <BarChart3 className="h-8 w-8 text-primary" />
+          <Link
+            to="/matches"
+            search={{ status: "upcoming", page: 0 }}
+            className="glass-panel group flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent transition-all hover:border-b-primary hover:bg-primary-container/10"
+          >
+            <CalendarDays className="h-8 w-8 text-primary transition-transform group-hover:scale-110" />
             <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-on-surface">
-              League Stats
+              Match Centre
             </span>
-            <span className="font-mono text-[9px] text-primary/40">MACRO_DATA_HARVEST</span>
-          </div>
+            <span className="font-mono text-[9px] text-primary/40">FIXTURE_FEED</span>
+          </Link>
         </div>
       </section>
 
@@ -141,26 +174,15 @@ function Dashboard() {
             {featured.data ? (
               <>
                 <div className="grid grid-cols-2 gap-lg lg:grid-cols-4">
-                  <StatTile
-                    label="Goals"
-                    value={String(featured.data.summary.goals)}
-                    icon={<Goal className="h-3 w-3 text-primary" />}
-                  />
-                  <StatTile
-                    label="Assists"
-                    value={String(featured.data.summary.assists)}
-                    icon={<Handshake className="h-3 w-3 text-primary" />}
-                  />
-                  <StatTile
-                    label="Pass Acc %"
-                    value={featured.data.summary.passAccuracy.toFixed(1)}
-                    icon={<Target className="h-3 w-3 text-primary" />}
-                  />
-                  <StatTile
-                    label="xG"
-                    value={featured.data.summary.xg.toFixed(2)}
-                    icon={<Activity className="h-3 w-3 text-primary" />}
-                  />
+                  {kpiTiles(featured.data.positionGroup, featured.data.summary).map((tile) => (
+                    <StatTile
+                      key={tile.key}
+                      label={tile.label}
+                      value={tile.value}
+                      note={tile.note}
+                      icon={tileIcons[tile.key]}
+                    />
+                  ))}
                 </div>
                 <div className="mt-lg flex items-start gap-3 border border-primary/20 bg-primary-container/10 p-md">
                   <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary" />

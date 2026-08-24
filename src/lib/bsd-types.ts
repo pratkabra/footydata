@@ -23,6 +23,11 @@ export type Player = {
 
 export type PlayerWithTeam = Player & { team_name: string | null };
 
+export type PositionGroup = "GK" | "DEF" | "MID" | "FWD";
+
+/** Comparison buckets: keepers vs keepers, defenders vs defenders, midfield+attack together. */
+export type CompareGroup = "GK" | "DEF" | "ATTACK";
+
 export type MatchStat = {
   id: number;
   player_id: number;
@@ -40,6 +45,8 @@ export type MatchStat = {
   key_pass: number | null;
   total_pass: number | null;
   accurate_pass: number | null;
+  total_long_balls: number | null;
+  accurate_long_balls: number | null;
   total_cross: number | null;
   accurate_cross: number | null;
   total_contest: number | null;
@@ -53,6 +60,24 @@ export type MatchStat = {
   total_clearance: number | null;
   interception: number | null;
   ball_recovery: number | null;
+  blocked_scoring_attempt: number | null;
+  outfielder_block: number | null;
+  last_man_tackle: number | null;
+  clearance_off_line: number | null;
+  challenge_lost: number | null;
+  error_lead_to_a_goal: number | null;
+  error_lead_to_a_shot: number | null;
+  saves: number | null;
+  goals_conceded: number | null;
+  punches: number | null;
+  high_claims: number | null;
+  good_high_claim: number | null;
+  accurate_keeper_sweeper: number | null;
+  total_keeper_sweeper: number | null;
+  goals_prevented: number | null;
+  keeper_save_value: number | null;
+  saved_shots_from_inside_the_box: number | null;
+  progressive_ball_carries_count: number | null;
   big_chance_created: number | null;
   was_fouled: number | null;
   fouls: number | null;
@@ -75,11 +100,35 @@ export type SeasonSummary = {
   tacklesPer90: number;
   shotsPer90: number;
   goalsPer90: number;
+  assistsPer90: number;
+  xgPer90: number;
+  xaPer90: number;
   duelsWonPer90: number;
   touchesPer90: number;
   keyPassesPer90: number;
   avgRating: number;
   bigChancesCreated: number;
+  // defensive
+  aerialsWonPer90: number;
+  clearancesPer90: number;
+  interceptionsPer90: number;
+  blocksPer90: number;
+  recoveriesPer90: number;
+  errorsLeadToGoal: number;
+  progCarriesPer90: number;
+  // goalkeeping
+  saves: number;
+  savesPer90: number;
+  goalsConceded: number;
+  concededPer90: number;
+  savePct: number;
+  goalsPrevented: number;
+  goalsPreventedPer90: number;
+  cleanSheets: number;
+  longBallAccuracy: number;
+  longBallsPer90: number;
+  highClaimsPer90: number;
+  sweeperPer90: number;
 };
 
 export type RadarPoint = { axis: string; value: number };
@@ -87,14 +136,36 @@ export type RadarPoint = { axis: string; value: number };
 export type TrendPoint = {
   label: string;
   rating: number;
-  xa: number;
-  passAcc: number;
+  a: number;
+  b: number;
 };
+
+export type PercentileRow = { metric: string; value: string; rank: number };
 
 export type PlayerDossier = {
   player: PlayerWithTeam;
+  positionGroup: PositionGroup;
   summary: SeasonSummary;
   radar: RadarPoint[];
   trend: TrendPoint[];
-  percentiles: { metric: string; value: string; rank: number }[];
+  percentiles: PercentileRow[];
+};
+
+export type MatchEvent = {
+  id: number;
+  date: string;
+  status: string;
+  homeTeam: string;
+  awayTeam: string;
+  homeScore: number | null;
+  awayScore: number | null;
+  round: number | null;
+  leagueId: number | null;
+  h2h: {
+    total: number;
+    homeWins: number;
+    draws: number;
+    awayWins: number;
+    avgGoals: number;
+  } | null;
 };

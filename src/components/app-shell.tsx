@@ -1,10 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Activity, Bell, BarChart3, GitCompareArrows, Search, Settings, User } from "lucide-react";
+import { Activity, BarChart3, Bell, CalendarDays, GitCompareArrows, Settings, User } from "lucide-react";
 import type { ReactNode } from "react";
 
 const navItems = [
   { to: "/", label: "DASHBOARD", icon: Activity },
   { to: "/compare", label: "COMPARE", icon: GitCompareArrows },
+  { to: "/matches", label: "MATCHES", icon: CalendarDays },
 ];
 
 export function TopNav() {
@@ -37,9 +38,6 @@ export function TopNav() {
                 </Link>
               );
             })}
-            <span className="cursor-not-allowed px-2 py-1 font-mono text-sm tracking-widest text-on-surface-variant/30">
-              MATCHES
-            </span>
           </nav>
         </div>
         <div className="flex shrink-0 items-center gap-md">
@@ -59,6 +57,7 @@ export function MobileTabBar() {
   const items = [
     { to: "/", label: "DASH", icon: Activity },
     { to: "/compare", label: "CMPR", icon: GitCompareArrows },
+    { to: "/matches", label: "MTCH", icon: CalendarDays },
   ];
 
   return (
@@ -78,10 +77,6 @@ export function MobileTabBar() {
           </Link>
         );
       })}
-      <span className="flex flex-1 flex-col items-center gap-1 py-3 font-mono text-[10px] tracking-widest text-on-surface-variant/30">
-        <Search className="h-4 w-4" />
-        SCOUT
-      </span>
     </nav>
   );
 }

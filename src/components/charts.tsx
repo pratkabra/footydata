@@ -76,7 +76,7 @@ export function AttributeRadar({
   );
 }
 
-export type TrendMetric = "rating" | "xa" | "passAcc";
+export type TrendMetric = "rating" | "a" | "b";
 
 export function TrendChart({ data, metric }: { data: TrendPoint[]; metric: TrendMetric }) {
   return (
