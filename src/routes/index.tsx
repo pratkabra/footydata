@@ -116,7 +116,6 @@ function Dashboard() {
           </Link>
           <Link
             to="/matches"
-            search={{ status: "upcoming", page: 0 }}
             className="glass-panel group flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent transition-all hover:border-b-primary hover:bg-primary-container/10"
           >
             <CalendarDays className="h-8 w-8 text-primary transition-transform group-hover:scale-110" />
