@@ -120,9 +120,9 @@ function Dashboard() {
           >
             <CalendarDays className="h-8 w-8 text-primary transition-transform group-hover:scale-110" />
             <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-on-surface">
-              Match Centre
+              Match Log
             </span>
-            <span className="font-mono text-[9px] text-primary/40">FIXTURE_FEED</span>
+            <span className="font-mono text-[9px] text-primary/40">PLAYER_FORM_TRACKER</span>
           </Link>
         </div>
       </section>
