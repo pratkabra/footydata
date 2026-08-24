@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { Activity, CalendarDays, Crosshair, Shield, Star, UserSearch } from "lucide-react";
+import { Activity, Crosshair, Shield, Star, UserSearch } from "lucide-react";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import { ErrorBlock, LoadingBlock, Panel, PanelHeader } from "@/components/hud";
