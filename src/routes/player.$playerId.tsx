@@ -2,20 +2,27 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
+  Axe,
   Crosshair,
+  Eraser,
   Gauge,
   Globe,
   Goal,
   Handshake,
   Radar as RadarIcon,
+  Send,
+  Shield,
+  ShieldCheck,
+  Swords,
   TrendingUp,
   Trophy,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import { AttributeRadar, TrendChart, type TrendMetric } from "@/components/charts";
 import { ErrorBlock, LoadingBlock, Panel, PanelHeader, StatTile } from "@/components/hud";
 import { getPlayerDossier } from "@/lib/players.functions";
+import { kpiTiles, trendMetricsFor } from "@/lib/stats";
 
 const dossierQuery = (id: number) =>
   queryOptions({
@@ -71,22 +78,39 @@ export const Route = createFileRoute("/player/$playerId")({
   component: PlayerPage,
 });
 
-const metrics: { key: TrendMetric; label: string }[] = [
-  { key: "rating", label: "MATCH_RATING" },
-  { key: "xa", label: "XA_VALUE" },
-  { key: "passAcc", label: "PASS_ACC" },
-];
+const tileIcons: Record<string, ReactNode> = {
+  apps: <Trophy className="h-3 w-3 text-primary" />,
+  goals: <Goal className="h-3 w-3 text-primary" />,
+  assists: <Handshake className="h-3 w-3 text-primary" />,
+  xg: <Crosshair className="h-3 w-3 text-primary" />,
+  savePct: <Shield className="h-3 w-3 text-primary" />,
+  prevented: <ShieldCheck className="h-3 w-3 text-primary" />,
+  longKick: <Send className="h-3 w-3 text-primary" />,
+  duels: <Swords className="h-3 w-3 text-primary" />,
+  tackles: <Axe className="h-3 w-3 text-primary" />,
+  clearances: <Eraser className="h-3 w-3 text-primary" />,
+};
 
 function PlayerPage() {
   const { playerId } = Route.useParams();
   const { data } = useSuspenseQuery(dossierQuery(Number(playerId)));
   const [metric, setMetric] = useState<TrendMetric>("rating");
-  const { player, summary, radar, trend, percentiles } = data;
+  const { player, summary, radar, trend, percentiles, positionGroup } = data;
+
+  const metrics = trendMetricsFor(positionGroup);
+  const tiles = kpiTiles(positionGroup, summary);
 
   const best = trend.reduce(
     (acc, p) => (p.rating > acc.rating ? p : acc),
-    trend[0] ?? { label: "—", rating: 0, xa: 0, passAcc: 0 },
+    trend[0] ?? { label: "—", rating: 0, a: 0, b: 0 },
   );
+
+  const insightDetail =
+    positionGroup === "GK"
+      ? `SAVE_${summary.savePct.toFixed(1)}% · ${summary.cleanSheets} CLEAN_SHEETS`
+      : positionGroup === "DEF"
+        ? `${summary.duelsWonPer90.toFixed(1)} DUELS/90 · ${summary.tacklesPer90.toFixed(1)} TKL+INT/90`
+        : `${summary.passAccuracy.toFixed(1)}% PASS_ACC`;
 
   return (
     <AppShell>
@@ -118,9 +142,12 @@ function PlayerPage() {
                 <span className="border border-primary/40 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-primary">
                   {player.availability === "available" ? "LOCKED_IN" : (player.availability ?? "UNKNOWN")}
                 </span>
+                <span className="border border-outline-variant/40 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-on-surface-variant/70">
+                  CLASS: {positionGroup}
+                </span>
               </div>
               <p className="mt-2 font-mono text-xs uppercase tracking-widest text-on-surface-variant/70">
-                CLASS: {player.specific_position ?? player.position ?? "N/A"} // ORG:{" "}
+                {player.specific_position ?? player.position ?? "N/A"} // ORG:{" "}
                 {player.team_name ?? "FREE_AGENT"}
               </p>
               <p className="mt-1 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary/60">
@@ -140,43 +167,31 @@ function PlayerPage() {
 
         {/* KPI tiles */}
         <div className="mt-lg grid grid-cols-2 gap-lg lg:grid-cols-4">
-          <StatTile
-            label="Appearances"
-            value={String(summary.appearances)}
-            note={`${summary.minutes} MIN`}
-            icon={<Trophy className="h-3 w-3 text-primary" />}
-          />
-          <StatTile
-            label="Goals"
-            value={String(summary.goals)}
-            note={`${summary.goalsPer90.toFixed(2)}_90`}
-            icon={<Goal className="h-3 w-3 text-primary" />}
-          />
-          <StatTile
-            label="Assists"
-            value={String(summary.assists)}
-            note={`${summary.xa.toFixed(2)} xA`}
-            icon={<Handshake className="h-3 w-3 text-primary" />}
-          />
-          <StatTile
-            label="xG Value"
-            value={summary.xg.toFixed(2)}
-            note={`AVG_RT ${summary.avgRating.toFixed(2)}`}
-            icon={<Crosshair className="h-3 w-3 text-primary" />}
-          />
+          {tiles.map((tile) => (
+            <StatTile
+              key={tile.key}
+              label={tile.label}
+              value={tile.value}
+              note={tile.note}
+              icon={tileIcons[tile.key]}
+            />
+          ))}
         </div>
 
         {/* Radar + percentiles */}
         <div className="mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
           <Panel>
-            <PanelHeader title="Performance Radar [v2.4]" meta="SENSORS_ONLINE" />
+            <PanelHeader
+              title={`Performance Radar [${positionGroup}_v2.4]`}
+              meta="SENSORS_ONLINE"
+            />
             <div className="p-md">
               <AttributeRadar series={[{ name: player.short_name ?? player.name, data: radar }]} />
             </div>
           </Panel>
 
           <Panel>
-            <PanelHeader title="Detailed_Percentile_Feed" meta="PER_90" />
+            <PanelHeader title="Detailed_Percentile_Feed" meta={`CLASS_${positionGroup}`} />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[380px] text-left">
                 <thead>
@@ -252,7 +267,7 @@ function PlayerPage() {
             <p className="font-mono text-xs text-on-surface-variant/80">
               <span className="font-bold text-primary">[INSIGHT]:</span> PEAK_OUTPUT{" "}
               {best.rating.toFixed(1)} AT {best.label} · AVG_RT {summary.avgRating.toFixed(2)} ·{" "}
-              {summary.passAccuracy.toFixed(1)}% PASS_ACC ACROSS {summary.appearances} CYCLES.
+              {insightDetail} ACROSS {summary.appearances} CYCLES.
             </p>
           </div>
         </Panel>

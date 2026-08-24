@@ -1,6 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { PlayerDossier, PlayerWithTeam } from "./bsd-types";
-import { buildPercentiles, buildRadar, buildTrend, fuzzyScore, summarizeStats } from "./stats";
+import {
+  buildPercentiles,
+  buildRadar,
+  buildTrend,
+  fuzzyScore,
+  positionGroup,
+  summarizeStats,
+} from "./stats";
 
 export type SearchResult = PlayerWithTeam & { score: number };
 
@@ -63,13 +70,15 @@ export const getPlayerDossier = createServerFn({ method: "GET" })
     ]);
 
     const summary = summarizeStats(stats.results);
+    const group = positionGroup(player);
 
     return {
       player: { ...player, team_name: teamName },
+      positionGroup: group,
       summary,
-      radar: buildRadar(summary),
-      trend: buildTrend(stats.results),
-      percentiles: buildPercentiles(summary),
+      radar: buildRadar(group, summary),
+      trend: buildTrend(stats.results, group),
+      percentiles: buildPercentiles(group, summary),
     };
   });
 
