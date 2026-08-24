@@ -38,6 +38,8 @@ export function fetchPlayerStats(id: number, limit = 100) {
 export type BsdEvent = {
   id: number;
   league_id: number | null;
+  home_team_id: number | null;
+  away_team_id: number | null;
   home_team: string | null;
   away_team: string | null;
   event_date: string;
@@ -45,24 +47,20 @@ export type BsdEvent = {
   round_number: number | null;
   home_score: number | null;
   away_score: number | null;
-  head_to_head?: {
-    total_matches?: number;
-    home_wins?: number;
-    draws?: number;
-    away_wins?: number;
-    avg_total_goals?: number;
-  } | null;
 };
 
-export function fetchEvents(params: {
-  status: string;
-  ordering: string;
-  limit: number;
-  offset: number;
-  date_from?: string;
-  date_to?: string;
-}) {
-  return bsd<Paginated<BsdEvent>>("/events/", params);
+const eventCache = new Map<number, BsdEvent | null>();
+
+export async function fetchEvent(id: number): Promise<BsdEvent | null> {
+  if (eventCache.has(id)) return eventCache.get(id) ?? null;
+  try {
+    const event = await bsd<BsdEvent>(`/events/${id}/`);
+    eventCache.set(id, event);
+    return event;
+  } catch {
+    eventCache.set(id, null);
+    return null;
+  }
 }
 
 const teamCache = new Map<number, string | null>();
