@@ -307,7 +307,6 @@ function MatchesPage() {
                 <Activity className="h-3 w-3 text-primary/50" />
                 Ratings heatmap + position-aware stat lines
               </p>
-              <CalendarDays className="hidden" />
             </div>
           </Panel>
         )}
