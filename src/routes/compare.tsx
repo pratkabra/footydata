@@ -195,7 +195,7 @@ function ComparePage() {
 
         {loaded.length >= 2 ? (
           <div className="relative z-0 mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
-            <ScrollReveal direction="left" parallaxSpeed={0.05}>
+            <ScrollReveal>
             <Panel>
               <PanelHeader
                 title="Overlay_Radar"
@@ -213,7 +213,7 @@ function ComparePage() {
             </Panel>
             </ScrollReveal>
 
-            <ScrollReveal direction="right" parallaxSpeed={0.05}>
+            <ScrollReveal>
             <Panel>
               <PanelHeader title="Metric_Duel" meta="WINNER_HIGHLIGHTED" />
               <div className="overflow-x-auto">
