@@ -22,7 +22,7 @@ import { PlayerSearch } from "@/components/player-search";
 import { getPlayerDossier, getTrendingPlayers } from "@/lib/players.functions";
 import { kpiTiles } from "@/lib/stats";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { TypingText, ScrambleText, FlickerIn } from "@/components/hacker-text";
+import { TypingText, ScrambleText } from "@/components/hacker-text";
 
 const tileIcons: Record<string, ReactNode> = {
   apps: <Trophy className="h-3 w-3 text-primary" />,
@@ -84,7 +84,7 @@ function Dashboard() {
               <ScrambleText text="System Status: Active" duration={800} />
             </SectionLabel>
             <h1 className="font-display text-4xl font-black uppercase italic tracking-tight text-on-surface md:text-5xl">
-              <FlickerIn delay={200}>Football Analytics</FlickerIn>
+              Football Analytics
             </h1>
             <p className="mt-1 font-mono text-sm uppercase tracking-wider text-on-surface-variant/60">
               <TypingText
@@ -105,15 +105,15 @@ function Dashboard() {
         </div>
       </section>
 
-      <ScrollReveal direction="scale" className="relative z-30 mx-auto mt-md max-w-[1280px] px-gutter">
-        <Panel className="p-lg shadow-2xl border-glow">
+      <ScrollReveal className="relative z-30 mx-auto mt-md max-w-[1280px] px-gutter">
+        <Panel className="p-lg shadow-2xl">
           <PlayerSearch />
         </Panel>
       </ScrollReveal>
 
       <section className="mx-auto mt-lg max-w-[1280px] px-gutter">
         <div className="grid grid-cols-1 gap-lg md:grid-cols-2">
-          <ScrollReveal direction="left" delay={100}>
+          <ScrollReveal delay={100}>
             <Link
               to="/compare"
               className="glass-panel group flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent transition-all hover:border-b-primary hover:bg-primary-container/10"
@@ -125,7 +125,7 @@ function Dashboard() {
               <span className="font-mono text-[9px] text-primary/40">DUAL_NODE_EVALUATION</span>
             </Link>
           </ScrollReveal>
-          <ScrollReveal direction="right" delay={200}>
+          <ScrollReveal delay={200}>
             <Link
               to="/matches"
               className="glass-panel group flex h-[140px] flex-col items-center justify-center gap-2 border-b-4 border-b-transparent transition-all hover:border-b-primary hover:bg-primary-container/10"
@@ -142,7 +142,7 @@ function Dashboard() {
 
       <section className="mx-auto mt-xl max-w-[1280px] px-gutter pb-xl">
         <div className="grid grid-cols-1 gap-lg lg:grid-cols-12">
-          <ScrollReveal direction="left" parallaxSpeed={0.08} className="lg:col-span-4">
+          <ScrollReveal className="lg:col-span-4">
             <Panel className="overflow-hidden">
               {featured.isPending ? <LoadingBlock label="Loading featured node" /> : null}
               {featured.isError ? (
@@ -150,12 +150,12 @@ function Dashboard() {
               ) : null}
               {featured.data ? (
                 <>
-                  <div className="relative h-[120px] overflow-hidden bg-gradient-to-br from-primary-container/40 to-black data-stream">
+                  <div className="relative h-[120px] overflow-hidden bg-gradient-to-br from-primary-container/40 to-black">
                     <div className="data-viz-bg absolute inset-0 opacity-20" />
                   </div>
                   <div className="relative px-lg pb-lg">
-                    <div className="relative z-10 -mt-[60px] flex h-[120px] w-[120px] items-center justify-center border border-primary/50 bg-black shadow-[0_0_20px_rgba(255,59,59,0.2)] border-glow">
-                      <span className="font-display text-4xl font-black text-primary glow-pulse">
+                    <div className="relative z-10 -mt-[60px] flex h-[120px] w-[120px] items-center justify-center border border-primary/50 bg-black shadow-[0_0_20px_rgba(255,59,59,0.2)]">
+                      <span className="font-display text-4xl font-black text-primary">
                         {featured.data.player.short_name?.slice(0, 2).toUpperCase() ?? "??"}
                       </span>
                     </div>
@@ -164,7 +164,7 @@ function Dashboard() {
                         ID: {featured.data.player.id} / {featured.data.player.position ?? "N/A"}
                       </span>
                       <h3 className="font-display text-2xl font-black uppercase italic text-on-surface">
-                        <FlickerIn delay={400}>{featured.data.player.name}</FlickerIn>
+                        {featured.data.player.name}
                       </h3>
                       <p className="mt-1 font-mono text-xs uppercase tracking-widest text-primary/70">
                         {featured.data.player.team_name ?? "FREE_AGENT"} /{" "}
@@ -189,7 +189,7 @@ function Dashboard() {
               <>
                 <div className="grid grid-cols-2 gap-lg lg:grid-cols-4">
                   {kpiTiles(featured.data.positionGroup, featured.data.summary).map((tile, i) => (
-                    <ScrollReveal key={tile.key} direction="up" delay={i * 80}>
+                    <ScrollReveal key={tile.key} delay={i * 80}>
                       <StatTile
                         label={tile.label}
                         value={tile.value}
@@ -199,9 +199,9 @@ function Dashboard() {
                     </ScrollReveal>
                   ))}
                 </div>
-                <ScrollReveal direction="up" delay={400}>
+                <ScrollReveal delay={400}>
                   <div className="mt-lg flex items-start gap-3 border border-primary/20 bg-primary-container/10 p-md">
-                    <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary glow-pulse" />
+                    <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <p className="font-mono text-xs leading-relaxed text-on-surface-variant/80">
                       <span className="font-bold text-primary">ANALYSIS:</span>{" "}
                       {featured.data.summary.appearances} logged appearances ·{" "}
@@ -213,7 +213,7 @@ function Dashboard() {
               </>
             ) : null}
 
-            <ScrollReveal direction="up" delay={200}>
+            <ScrollReveal delay={200}>
               <Panel className="mt-lg" bracket={false}>
                 <div className="flex items-center justify-between border-b border-outline-variant/40 px-lg py-md">
                   <h2 className="font-mono text-sm font-bold uppercase tracking-[0.2em]">
@@ -231,8 +231,8 @@ function Dashboard() {
                   {(trending.data ?? []).map((player, i) => (
                     <li
                       key={player.id}
-                      className="opacity-0 animate-slide-up"
-                      style={{ animationDelay: `${i * 60}ms` }}
+                      className="opacity-0 animate-row-fade"
+                      style={{ animationDelay: `${Math.min(i * 60, 180)}ms` }}
                     >
                       <Link
                         to="/player/$playerId"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-media-query";
 
 /**
@@ -49,51 +49,6 @@ export function TypingText({
       {cursor && !done ? (
         <span className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-primary align-middle" />
       ) : null}
-    </span>
-  );
-}
-
-/**
- * Glitch text effect — subtle CSS-driven distortion on hover / periodically.
- */
-export function GlitchText({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  const reduced = usePrefersReducedMotion();
-
-  if (reduced) return <span className={className}>{children}</span>;
-
-  return (
-    <span className={`glitch-text relative inline-block ${className}`} data-text={typeof children === "string" ? children : undefined}>
-      {children}
-    </span>
-  );
-}
-
-/**
- * Flicker-in effect: text fades in with a brief flicker like a screen powering on.
- */
-export function FlickerIn({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduced = usePrefersReducedMotion();
-
-  return (
-    <span
-      className={`inline-block ${reduced ? "opacity-100" : "flicker-in"} ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      {children}
     </span>
   );
 }

@@ -5,7 +5,7 @@ import { AppShell } from "@/components/app-shell";
 import { ErrorBlock, LoadingBlock, Panel, PanelHeader } from "@/components/hud";
 import { PlayerSearch } from "@/components/player-search";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { FlickerIn, ScrambleText } from "@/components/hacker-text"
+import { ScrambleText } from "@/components/hacker-text"
 import { getPlayerForm } from "@/lib/form.functions";
 import type { FormGridEntry, FormMatchDetail, PositionGroup } from "@/lib/bsd-types";
 
@@ -161,7 +161,7 @@ function matchStats(group: PositionGroup, m: FormMatchDetail): [string, string][
 
 function MatchCard({ match, group, index }: { match: FormMatchDetail; group: PositionGroup; index: number }) {
   return (
-    <ScrollReveal direction="up" delay={index * 120}>
+    <ScrollReveal delay={index * 120}>
     <Panel bracket={false} className="p-lg">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

@@ -195,7 +195,7 @@ function ComparePage() {
 
         {loaded.length >= 2 ? (
           <div className="relative z-0 mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
-            <ScrollReveal direction="left" parallaxSpeed={0.05}>
+            <ScrollReveal>
             <Panel>
               <PanelHeader
                 title="Overlay_Radar"
@@ -213,7 +213,7 @@ function ComparePage() {
             </Panel>
             </ScrollReveal>
 
-            <ScrollReveal direction="right" parallaxSpeed={0.05}>
+            <ScrollReveal>
             <Panel>
               <PanelHeader title="Metric_Duel" meta="WINNER_HIGHLIGHTED" />
               <div className="overflow-x-auto">
@@ -240,8 +240,8 @@ function ComparePage() {
                       return (
                         <tr
                           key={row.key}
-                          className="border-b border-outline-variant/20 last:border-0 opacity-0 animate-slide-up"
-                          style={{ animationDelay: `${i * 50}ms` }}
+                          className="border-b border-outline-variant/20 last:border-0 opacity-0 animate-row-fade"
+                          style={{ animationDelay: `${Math.min(i * 50, 150)}ms` }}
                         >
                           <td className="px-md py-3 font-mono text-[11px] uppercase text-on-surface-variant/70">
                             {row.label}
@@ -260,7 +260,7 @@ function ComparePage() {
                             >
                               <span className="flex items-center gap-1.5">
                                 {v.toFixed(row.digits)}
-                                {v === best && hasWinner ? <Trophy className="h-3 w-3 glow-pulse" /> : null}
+                                {v === best && hasWinner ? <Trophy className="h-3 w-3" /> : null}
                               </span>
                             </td>
                           ))}

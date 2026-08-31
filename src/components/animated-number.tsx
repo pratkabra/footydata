@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { usePrefersReducedMotion } from "@/hooks/use-media-query";
 
 export function AnimatedNumber({
   value,
-  duration = 1200,
+  duration = 600,
   prefix = "",
   suffix = "",
   decimals = 0,
@@ -20,21 +20,25 @@ export function AnimatedNumber({
   className?: string;
 }) {
   const reduced = usePrefersReducedMotion();
-  const { ref, inView } = useScrollReveal<HTMLSpanElement>({ threshold: 0.1 });
+  const { ref, inView } = useScrollReveal<HTMLSpanElement>();
   const [display, setDisplay] = useState(reduced ? value : 0);
+  // Count up only the first time this value scrolls into view; later renders
+  // (hover, refetch, tab switches) show the final figure immediately.
+  const played = useRef(false);
 
   useEffect(() => {
     if (reduced || !inView) return;
-    const start = performance.now();
-    const from = 0;
-    const to = value;
+    if (played.current) {
+      setDisplay(value);
+      return;
+    }
+    played.current = true;
 
+    const start = performance.now();
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic
+      const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(from + (to - from) * eased);
+      setDisplay(value * eased);
       if (progress < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

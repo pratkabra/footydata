@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Activity, BarChart3, Bell, CalendarDays, GitCompareArrows, Settings, User } from "lucide-react";
 import type { ReactNode } from "react";
-import { CursorTrail } from "@/components/cursor-trail";
 
 const navItems = [
   { to: "/", label: "DASHBOARD", icon: Activity },
@@ -85,13 +84,10 @@ export function MobileTabBar() {
 export function AppShell({ children, grid = false }: { children: ReactNode; grid?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <CursorTrail />
       <TopNav />
       <main
         className={`relative flex-1 overflow-hidden ${grid ? "grid-bg" : "data-viz-bg"}`}
       >
-        <div className="scanline" aria-hidden />
-        <div className="scan-beam" aria-hidden />
         {children}
       </main>
       <SiteFooter />

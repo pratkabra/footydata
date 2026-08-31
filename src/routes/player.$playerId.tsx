@@ -24,7 +24,7 @@ import { ErrorBlock, LoadingBlock, Panel, PanelHeader, StatTile } from "@/compon
 import { getPlayerDossier } from "@/lib/players.functions";
 import { kpiTiles, trendMetricsFor } from "@/lib/stats";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { FlickerIn, ScrambleText } from "@/components/hacker-text"
+import { ScrambleText } from "@/components/hacker-text"
 
 const dossierQuery = (id: number) =>
   queryOptions({
@@ -134,13 +134,13 @@ function PlayerPage() {
         </div>
 
         {/* Identity block */}
-        <ScrollReveal direction="up">
+        <ScrollReveal>
         <Panel className="mt-lg p-lg">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="truncate font-display text-3xl font-black uppercase italic text-on-surface md:text-4xl">
-                  <FlickerIn>{player.name}</FlickerIn>
+                  {player.name}
                 </h1>
                 <span className="border border-primary/40 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-primary">
                   {player.availability === "available" ? "LOCKED_IN" : (player.availability ?? "UNKNOWN")}
@@ -172,7 +172,7 @@ function PlayerPage() {
         {/* KPI tiles */}
         <div className="mt-lg grid grid-cols-2 gap-lg lg:grid-cols-4">
           {tiles.map((tile, i) => (
-            <ScrollReveal key={tile.key} direction="up" delay={i * 80}>
+            <ScrollReveal key={tile.key} delay={i * 80}>
               <StatTile
                 label={tile.label}
                 value={tile.value}
@@ -185,7 +185,7 @@ function PlayerPage() {
 
         {/* Radar + percentiles */}
         <div className="mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
-          <ScrollReveal direction="left" parallaxSpeed={0.06}>
+          <ScrollReveal>
           <Panel>
             <PanelHeader
               title={`Performance Radar [${positionGroup}_v2.4]`}
@@ -197,7 +197,7 @@ function PlayerPage() {
           </Panel>
           </ScrollReveal>
 
-          <ScrollReveal direction="right" parallaxSpeed={0.06}>
+          <ScrollReveal>
           <Panel>
             <PanelHeader title="Detailed_Percentile_Feed" meta={`CLASS_${positionGroup}`} />
             <div className="overflow-x-auto">
@@ -226,7 +226,7 @@ function PlayerPage() {
                               style={{ width: `${row.rank}%`, transitionDelay: `${i * 60}ms` }}
                             />
                           </div>
-                          <span className="font-mono text-[10px] text-primary glow-pulse" style={{ animationDelay: `${i * 150}ms` }}>{row.rank}%</span>
+                          <span className="font-mono text-[10px] text-primary">{row.rank}%</span>
                         </div>
                       </td>
                     </tr>
@@ -239,7 +239,7 @@ function PlayerPage() {
         </div>
 
         {/* Trend */}
-        <ScrollReveal direction="up" parallaxSpeed={0.04}>
+        <ScrollReveal>
         <Panel className="mt-lg">
           <div className="flex flex-col gap-3 border-b border-outline-variant/40 px-lg py-md sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
@@ -276,7 +276,7 @@ function PlayerPage() {
             )}
           </div>
           <div className="flex items-start gap-3 border-t border-outline-variant/40 px-lg py-md">
-            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary glow-pulse" />
+            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <p className="font-mono text-xs text-on-surface-variant/80">
               <span className="font-bold text-primary">[INSIGHT]:</span> PEAK_OUTPUT{" "}
               {best.rating.toFixed(1)} AT {best.label} · AVG_RT {summary.avgRating.toFixed(2)} ·{" "}
