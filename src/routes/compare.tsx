@@ -240,8 +240,8 @@ function ComparePage() {
                       return (
                         <tr
                           key={row.key}
-                          className="border-b border-outline-variant/20 last:border-0 opacity-0 animate-slide-up"
-                          style={{ animationDelay: `${i * 50}ms` }}
+                          className="border-b border-outline-variant/20 last:border-0 opacity-0 animate-row-fade"
+                          style={{ animationDelay: `${Math.min(i * 50, 150)}ms` }}
                         >
                           <td className="px-md py-3 font-mono text-[11px] uppercase text-on-surface-variant/70">
                             {row.label}

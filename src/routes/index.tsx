@@ -231,8 +231,8 @@ function Dashboard() {
                   {(trending.data ?? []).map((player, i) => (
                     <li
                       key={player.id}
-                      className="opacity-0 animate-slide-up"
-                      style={{ animationDelay: `${i * 60}ms` }}
+                      className="opacity-0 animate-row-fade"
+                      style={{ animationDelay: `${Math.min(i * 60, 180)}ms` }}
                     >
                       <Link
                         to="/player/$playerId"

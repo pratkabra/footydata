@@ -226,7 +226,7 @@ function PlayerPage() {
                               style={{ width: `${row.rank}%`, transitionDelay: `${i * 60}ms` }}
                             />
                           </div>
-                          <span className="font-mono text-[10px] text-primary" style={{ animationDelay: `${i * 150}ms` }}>{row.rank}%</span>
+                          <span className="font-mono text-[10px] text-primary">{row.rank}%</span>
                         </div>
                       </td>
                     </tr>
