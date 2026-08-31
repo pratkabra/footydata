@@ -84,7 +84,7 @@ export function StatTile({
         {icon}
         {label}
       </div>
-      <p className="mt-2 font-display text-3xl font-black tabular-nums text-on-surface" style={{ animationDuration: '4s' }}>{value}</p>
+      <p className="mt-2 font-display text-3xl font-black tabular-nums text-on-surface">{value}</p>
       {note ? (
         <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-primary/60">
           {note}

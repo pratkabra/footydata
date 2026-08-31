@@ -4,68 +4,51 @@ import type { ReactNode } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { usePrefersReducedMotion } from "@/hooks/use-media-query";
 
-type RevealDirection = "up" | "down" | "left" | "right" | "scale" | "fade";
+const MAX_DELAY = 180;
 
-const directionStyles: Record<RevealDirection, string> = {
-  up: "translate-y-8",
-  down: "-translate-y-8",
-  left: "translate-x-8",
-  right: "-translate-x-8",
-  scale: "scale-95",
-  fade: "",
-};
-
+/**
+ * Single, restrained reveal: a short fade + small rise that runs once.
+ * `delay` is capped so long lists never stagger into a slideshow.
+ */
 export function ScrollReveal({
   children,
-  direction = "up",
-  parallaxSpeed,
   delay = 0,
   className = "",
 }: {
   children: ReactNode;
-  direction?: RevealDirection;
-  parallaxSpeed?: number;
   delay?: number;
   className?: string;
 }) {
   const reduced = usePrefersReducedMotion();
-  const opts = parallaxSpeed !== undefined ? { parallaxSpeed } : {};
-  const { ref, inView, parallaxY } = useScrollReveal<HTMLDivElement>(opts);
+  const { ref, inView } = useScrollReveal<HTMLDivElement>();
 
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${className} ${
-        inView ? "opacity-100 translate-x-0 translate-y-0 scale-100" : `opacity-0 ${directionStyles[direction]}`
+      className={`transition-[opacity,transform] duration-250 ease-out ${className} ${
+        inView ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       }`}
-      style={{
-        transitionDelay: `${delay}ms`,
-        transform: inView ? `translateY(${parallaxY}px)` : undefined,
-      }}
+      style={{ transitionDelay: `${Math.min(delay, MAX_DELAY)}ms` }}
     >
       {children}
     </div>
   );
 }
 
-/**
- * Stagger container: applies incrementing delays to direct children.
- */
+/** Stagger container: applies small incrementing delays to direct children. */
 export function StaggerReveal({
   children,
-  direction = "up",
-  staggerMs = 100,
+  staggerMs = 60,
   className = "",
 }: {
   children: ReactNode;
-  direction?: RevealDirection;
   staggerMs?: number;
   className?: string;
 }) {
   const reduced = usePrefersReducedMotion();
-  const { ref, inView } = useScrollReveal<HTMLDivElement>({ threshold: 0.1 });
+  const { ref, inView } = useScrollReveal<HTMLDivElement>();
 
   if (reduced) return <div className={className}>{children}</div>;
 
@@ -76,10 +59,8 @@ export function StaggerReveal({
       {items.map((child, i) => (
         <div
           key={i}
-          className={`transition-all duration-700 ease-out ${
-            inView ? "opacity-100 translate-x-0 translate-y-0" : `opacity-0 ${directionStyles[direction]}`
-          }`}
-          style={{ transitionDelay: `${i * staggerMs}ms` }}
+          className={`transition-opacity duration-250 ease-out ${inView ? "opacity-100" : "opacity-0"}`}
+          style={{ transitionDelay: `${Math.min(i * staggerMs, MAX_DELAY)}ms` }}
         >
           {child}
         </div>

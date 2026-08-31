@@ -89,7 +89,7 @@ export function TrendChart({ data, metric }: { data: TrendPoint[]; metric: Trend
   const gradientId = useMemo(() => `trend-grad-${Math.random().toString(36).slice(2, 8)}`, []);
 
   return (
-    <div className="glow-pulse">
+    <div>
       <ResponsiveContainer width="100%" height={260}>
         <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
           <defs>
