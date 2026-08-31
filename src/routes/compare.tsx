@@ -6,6 +6,8 @@ import { AppShell } from "@/components/app-shell";
 import { AttributeRadar, SERIES_COLORS } from "@/components/charts";
 import { ErrorBlock, LoadingBlock, Panel, PanelHeader } from "@/components/hud";
 import { PlayerSearch } from "@/components/player-search";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { ScrambleText } from "@/components/hacker-text"
 import { getPlayerDossier, type SearchResult } from "@/lib/players.functions";
 import {
   buildRadar,
@@ -100,7 +102,7 @@ function ComparePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <h1 className="font-display text-3xl font-black uppercase italic text-on-surface md:text-4xl">
-              Comparison Matrix
+              <ScrambleText text="Comparison Matrix" duration={900} className="inline-block" />
             </h1>
             <p className="mt-1 font-mono text-xs uppercase tracking-widest text-on-surface-variant/60">
               Load 2–3 personnel nodes of the same class for differential analysis
@@ -193,6 +195,7 @@ function ComparePage() {
 
         {loaded.length >= 2 ? (
           <div className="relative z-0 mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
+            <ScrollReveal direction="left" parallaxSpeed={0.05}>
             <Panel>
               <PanelHeader
                 title="Overlay_Radar"
@@ -208,7 +211,9 @@ function ComparePage() {
                 />
               </div>
             </Panel>
+            </ScrollReveal>
 
+            <ScrollReveal direction="right" parallaxSpeed={0.05}>
             <Panel>
               <PanelHeader title="Metric_Duel" meta="WINNER_HIGHLIGHTED" />
               <div className="overflow-x-auto">
@@ -224,7 +229,7 @@ function ComparePage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {duelRows.map((row) => {
+                    {duelRows.map((row, i) => {
                       const values = loaded.map((d) => row.get(d.summary));
                       const best = row.lowerBetter
                         ? Math.min(...values)
@@ -233,16 +238,20 @@ function ComparePage() {
                         ? values.some((v) => v > 0)
                         : best > 0;
                       return (
-                        <tr key={row.key} className="border-b border-outline-variant/20 last:border-0">
+                        <tr
+                          key={row.key}
+                          className="border-b border-outline-variant/20 last:border-0 opacity-0 animate-slide-up"
+                          style={{ animationDelay: `${i * 50}ms` }}
+                        >
                           <td className="px-md py-3 font-mono text-[11px] uppercase text-on-surface-variant/70">
                             {row.label}
                             {row.lowerBetter ? (
                               <span className="ml-1 text-[9px] text-primary/40">▼</span>
                             ) : null}
                           </td>
-                          {values.map((v, i) => (
+                          {values.map((v, i2) => (
                             <td
-                              key={i}
+                              key={i2}
                               className={`px-md py-3 font-mono text-xs tabular-nums ${
                                 v === best && hasWinner
                                   ? "font-bold text-primary"
@@ -251,7 +260,7 @@ function ComparePage() {
                             >
                               <span className="flex items-center gap-1.5">
                                 {v.toFixed(row.digits)}
-                                {v === best && hasWinner ? <Trophy className="h-3 w-3" /> : null}
+                                {v === best && hasWinner ? <Trophy className="h-3 w-3 glow-pulse" /> : null}
                               </span>
                             </td>
                           ))}
@@ -262,6 +271,7 @@ function ComparePage() {
                 </table>
               </div>
             </Panel>
+            </ScrollReveal>
           </div>
         ) : null}
       </div>

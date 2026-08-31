@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import {
   CartesianGrid,
   Legend,
@@ -23,10 +24,11 @@ export const SERIES_COLORS = [
 
 const tooltipStyle = {
   backgroundColor: "var(--color-surface-lowest)",
-  border: "1px solid var(--color-outline-variant)",
+  border: "1px solid var(--color-primary)",
   fontFamily: "var(--font-mono)",
   fontSize: 11,
   textTransform: "uppercase" as const,
+  boxShadow: "0 0 20px oklch(0.655 0.231 26.4 / 0.15)",
 };
 
 export function AttributeRadar({
@@ -49,7 +51,7 @@ export function AttributeRadar({
   return (
     <ResponsiveContainer width="100%" height={height}>
       <RadarChart data={merged} outerRadius="72%">
-        <PolarGrid stroke="var(--color-outline-variant)" />
+        <PolarGrid stroke="var(--color-outline-variant)" strokeOpacity={0.4} />
         <PolarAngleAxis
           dataKey="axis"
           tick={{ fill: "var(--color-on-surface-variant)", fontSize: 10, fontFamily: "var(--font-mono)" }}
@@ -62,9 +64,14 @@ export function AttributeRadar({
             dataKey={`s${i}`}
             stroke={SERIES_COLORS[i % SERIES_COLORS.length]}
             fill={SERIES_COLORS[i % SERIES_COLORS.length]}
-            fillOpacity={0.22}
-            strokeWidth={2}
-            isAnimationActive={false}
+            fillOpacity={0.18}
+            strokeWidth={2.5}
+            isAnimationActive={true}
+            animationBegin={i * 400}
+            animationDuration={1200}
+            animationEasing="ease-out"
+            dot={{ r: 3, fill: SERIES_COLORS[i % SERIES_COLORS.length], strokeWidth: 0 }}
+            activeDot={{ r: 6, fill: SERIES_COLORS[i % SERIES_COLORS.length], stroke: "var(--color-background)", strokeWidth: 2, style: { filter: `drop-shadow(0 0 6px ${SERIES_COLORS[i % SERIES_COLORS.length]})` } }}
           />
         ))}
         <Tooltip contentStyle={tooltipStyle} />
@@ -79,31 +86,49 @@ export function AttributeRadar({
 export type TrendMetric = "rating" | "a" | "b";
 
 export function TrendChart({ data, metric }: { data: TrendPoint[]; metric: TrendMetric }) {
+  const gradientId = useMemo(() => `trend-grad-${Math.random().toString(36).slice(2, 8)}`, []);
+
   return (
-    <ResponsiveContainer width="100%" height={260}>
-      <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
-        <CartesianGrid stroke="var(--color-outline-variant)" strokeDasharray="3 3" opacity={0.5} />
-        <XAxis
-          dataKey="label"
-          tick={{ fill: "var(--color-on-surface-variant)", fontSize: 10, fontFamily: "var(--font-mono)" }}
-          stroke="var(--color-outline-variant)"
-        />
-        <YAxis
-          tick={{ fill: "var(--color-on-surface-variant)", fontSize: 10, fontFamily: "var(--font-mono)" }}
-          stroke="var(--color-outline-variant)"
-          domain={metric === "rating" ? [0, 10] : ["auto", "auto"]}
-        />
-        <Tooltip contentStyle={tooltipStyle} />
-        <Line
-          type="monotone"
-          dataKey={metric}
-          stroke="var(--color-chart-1)"
-          strokeWidth={2}
-          dot={{ r: 3, fill: "var(--color-chart-1)" }}
-          activeDot={{ r: 5 }}
-          isAnimationActive={false}
-        />
-      </LineChart>
-    </ResponsiveContainer>
+    <div className="glow-pulse">
+      <ResponsiveContainer width="100%" height={260}>
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--color-chart-1)" stopOpacity={0.3} />
+              <stop offset="100%" stopColor="var(--color-chart-1)" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid stroke="var(--color-outline-variant)" strokeDasharray="3 3" opacity={0.3} />
+          <XAxis
+            dataKey="label"
+            tick={{ fill: "var(--color-on-surface-variant)", fontSize: 10, fontFamily: "var(--font-mono)" }}
+            stroke="var(--color-outline-variant)"
+          />
+          <YAxis
+            tick={{ fill: "var(--color-on-surface-variant)", fontSize: 10, fontFamily: "var(--font-mono)" }}
+            stroke="var(--color-outline-variant)"
+            domain={metric === "rating" ? [0, 10] : ["auto", "auto"]}
+          />
+          <Tooltip contentStyle={tooltipStyle} />
+          <Line
+            type="monotone"
+            dataKey={metric}
+            stroke="var(--color-chart-1)"
+            strokeWidth={2.5}
+            dot={{ r: 3, fill: "var(--color-chart-1)", strokeWidth: 0 }}
+            activeDot={{
+              r: 6,
+              fill: "var(--color-chart-1)",
+              stroke: "var(--color-background)",
+              strokeWidth: 2,
+              style: { filter: "drop-shadow(0 0 6px var(--color-chart-1))" },
+            }}
+            isAnimationActive={true}
+            animationDuration={1500}
+            animationEasing="ease-out"
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
   );
 }

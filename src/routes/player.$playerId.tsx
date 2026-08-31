@@ -23,6 +23,8 @@ import { AttributeRadar, TrendChart, type TrendMetric } from "@/components/chart
 import { ErrorBlock, LoadingBlock, Panel, PanelHeader, StatTile } from "@/components/hud";
 import { getPlayerDossier } from "@/lib/players.functions";
 import { kpiTiles, trendMetricsFor } from "@/lib/stats";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { FlickerIn, ScrambleText } from "@/components/hacker-text"
 
 const dossierQuery = (id: number) =>
   queryOptions({
@@ -132,12 +134,13 @@ function PlayerPage() {
         </div>
 
         {/* Identity block */}
+        <ScrollReveal direction="up">
         <Panel className="mt-lg p-lg">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="truncate font-display text-3xl font-black uppercase italic text-on-surface md:text-4xl">
-                  {player.name}
+                  <FlickerIn>{player.name}</FlickerIn>
                 </h1>
                 <span className="border border-primary/40 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-primary">
                   {player.availability === "available" ? "LOCKED_IN" : (player.availability ?? "UNKNOWN")}
@@ -164,22 +167,25 @@ function PlayerPage() {
             </div>
           </div>
         </Panel>
+        </ScrollReveal>
 
         {/* KPI tiles */}
         <div className="mt-lg grid grid-cols-2 gap-lg lg:grid-cols-4">
-          {tiles.map((tile) => (
-            <StatTile
-              key={tile.key}
-              label={tile.label}
-              value={tile.value}
-              note={tile.note}
-              icon={tileIcons[tile.key]}
-            />
+          {tiles.map((tile, i) => (
+            <ScrollReveal key={tile.key} direction="up" delay={i * 80}>
+              <StatTile
+                label={tile.label}
+                value={tile.value}
+                note={tile.note}
+                icon={tileIcons[tile.key]}
+              />
+            </ScrollReveal>
           ))}
         </div>
 
         {/* Radar + percentiles */}
         <div className="mt-lg grid grid-cols-1 gap-lg lg:grid-cols-2">
+          <ScrollReveal direction="left" parallaxSpeed={0.06}>
           <Panel>
             <PanelHeader
               title={`Performance Radar [${positionGroup}_v2.4]`}
@@ -189,7 +195,9 @@ function PlayerPage() {
               <AttributeRadar series={[{ name: player.short_name ?? player.name, data: radar }]} />
             </div>
           </Panel>
+          </ScrollReveal>
 
+          <ScrollReveal direction="right" parallaxSpeed={0.06}>
           <Panel>
             <PanelHeader title="Detailed_Percentile_Feed" meta={`CLASS_${positionGroup}`} />
             <div className="overflow-x-auto">
@@ -202,7 +210,7 @@ function PlayerPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {percentiles.map((row) => (
+                  {percentiles.map((row, i) => (
                     <tr key={row.metric} className="border-b border-outline-variant/20 last:border-0">
                       <td className="px-lg py-3 font-mono text-xs uppercase text-on-surface">
                         {row.metric}
@@ -212,10 +220,13 @@ function PlayerPage() {
                       </td>
                       <td className="px-lg py-3">
                         <div className="flex items-center gap-2">
-                          <div className="h-1 w-24 bg-surface-highest">
-                            <div className="h-1 bg-primary" style={{ width: `${row.rank}%` }} />
+                          <div className="h-1 w-24 bg-surface-highest overflow-hidden">
+                            <div
+                              className="h-1 bg-primary transition-all duration-1000 ease-out"
+                              style={{ width: `${row.rank}%`, transitionDelay: `${i * 60}ms` }}
+                            />
                           </div>
-                          <span className="font-mono text-[10px] text-primary">{row.rank}%</span>
+                          <span className="font-mono text-[10px] text-primary glow-pulse" style={{ animationDelay: `${i * 150}ms` }}>{row.rank}%</span>
                         </div>
                       </td>
                     </tr>
@@ -224,9 +235,11 @@ function PlayerPage() {
               </table>
             </div>
           </Panel>
+          </ScrollReveal>
         </div>
 
         {/* Trend */}
+        <ScrollReveal direction="up" parallaxSpeed={0.04}>
         <Panel className="mt-lg">
           <div className="flex flex-col gap-3 border-b border-outline-variant/40 px-lg py-md sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
@@ -263,7 +276,7 @@ function PlayerPage() {
             )}
           </div>
           <div className="flex items-start gap-3 border-t border-outline-variant/40 px-lg py-md">
-            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary glow-pulse" />
             <p className="font-mono text-xs text-on-surface-variant/80">
               <span className="font-bold text-primary">[INSIGHT]:</span> PEAK_OUTPUT{" "}
               {best.rating.toFixed(1)} AT {best.label} · AVG_RT {summary.avgRating.toFixed(2)} ·{" "}
@@ -271,6 +284,7 @@ function PlayerPage() {
             </p>
           </div>
         </Panel>
+        </ScrollReveal>
 
         <div className="mt-lg flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-on-surface-variant/40">
           <Gauge className="h-3 w-3" /> DATA_SOURCE: BSD_SPORTS_API_V2

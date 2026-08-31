@@ -42,8 +42,8 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 export function LoadingBlock({ label = "Fetching data stream" }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-3 p-xl font-mono text-xs uppercase tracking-widest text-primary/70">
-      <Loader2 className="h-4 w-4 animate-spin" />
-      {label}...
+      <Loader2 className="h-4 w-4 animate-spin glow-pulse" />
+      <span className="flicker-in">{label}...</span>
     </div>
   );
 }
@@ -79,12 +79,12 @@ export function StatTile({
   icon?: ReactNode;
 }) {
   return (
-    <div className="hud-border border border-outline-variant/40 bg-surface-container/70 p-md">
+    <div className="hud-border border border-outline-variant/40 bg-surface-container/70 p-md transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_15px_oklch(0.655_0.231_26.4_/_0.1)]">
       <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-on-surface-variant/60">
         {icon}
         {label}
       </div>
-      <p className="mt-2 font-display text-3xl font-black tabular-nums text-on-surface">{value}</p>
+      <p className="mt-2 font-display text-3xl font-black tabular-nums text-on-surface glow-pulse" style={{ animationDuration: '4s' }}>{value}</p>
       {note ? (
         <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-primary/60">
           {note}
