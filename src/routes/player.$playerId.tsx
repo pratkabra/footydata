@@ -226,7 +226,7 @@ function PlayerPage() {
                               style={{ width: `${row.rank}%`, transitionDelay: `${i * 60}ms` }}
                             />
                           </div>
-                          <span className="font-mono text-[10px] text-primary glow-pulse" style={{ animationDelay: `${i * 150}ms` }}>{row.rank}%</span>
+                          <span className="font-mono text-[10px] text-primary" style={{ animationDelay: `${i * 150}ms` }}>{row.rank}%</span>
                         </div>
                       </td>
                     </tr>
@@ -276,7 +276,7 @@ function PlayerPage() {
             )}
           </div>
           <div className="flex items-start gap-3 border-t border-outline-variant/40 px-lg py-md">
-            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary glow-pulse" />
+            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <p className="font-mono text-xs text-on-surface-variant/80">
               <span className="font-bold text-primary">[INSIGHT]:</span> PEAK_OUTPUT{" "}
               {best.rating.toFixed(1)} AT {best.label} · AVG_RT {summary.avgRating.toFixed(2)} ·{" "}

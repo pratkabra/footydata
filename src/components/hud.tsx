@@ -42,7 +42,7 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 export function LoadingBlock({ label = "Fetching data stream" }: { label?: string }) {
   return (
     <div className="flex items-center justify-center gap-3 p-xl font-mono text-xs uppercase tracking-widest text-primary/70">
-      <Loader2 className="h-4 w-4 animate-spin glow-pulse" />
+      <Loader2 className="h-4 w-4 animate-spin" />
       <span className="flicker-in">{label}...</span>
     </div>
   );
@@ -84,7 +84,7 @@ export function StatTile({
         {icon}
         {label}
       </div>
-      <p className="mt-2 font-display text-3xl font-black tabular-nums text-on-surface glow-pulse" style={{ animationDuration: '4s' }}>{value}</p>
+      <p className="mt-2 font-display text-3xl font-black tabular-nums text-on-surface" style={{ animationDuration: '4s' }}>{value}</p>
       {note ? (
         <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-primary/60">
           {note}

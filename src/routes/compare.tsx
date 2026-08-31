@@ -260,7 +260,7 @@ function ComparePage() {
                             >
                               <span className="flex items-center gap-1.5">
                                 {v.toFixed(row.digits)}
-                                {v === best && hasWinner ? <Trophy className="h-3 w-3 glow-pulse" /> : null}
+                                {v === best && hasWinner ? <Trophy className="h-3 w-3" /> : null}
                               </span>
                             </td>
                           ))}

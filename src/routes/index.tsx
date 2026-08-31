@@ -106,7 +106,7 @@ function Dashboard() {
       </section>
 
       <ScrollReveal direction="scale" className="relative z-30 mx-auto mt-md max-w-[1280px] px-gutter">
-        <Panel className="p-lg shadow-2xl border-glow">
+        <Panel className="p-lg shadow-2xl">
           <PlayerSearch />
         </Panel>
       </ScrollReveal>
@@ -150,12 +150,12 @@ function Dashboard() {
               ) : null}
               {featured.data ? (
                 <>
-                  <div className="relative h-[120px] overflow-hidden bg-gradient-to-br from-primary-container/40 to-black data-stream">
+                  <div className="relative h-[120px] overflow-hidden bg-gradient-to-br from-primary-container/40 to-black">
                     <div className="data-viz-bg absolute inset-0 opacity-20" />
                   </div>
                   <div className="relative px-lg pb-lg">
-                    <div className="relative z-10 -mt-[60px] flex h-[120px] w-[120px] items-center justify-center border border-primary/50 bg-black shadow-[0_0_20px_rgba(255,59,59,0.2)] border-glow">
-                      <span className="font-display text-4xl font-black text-primary glow-pulse">
+                    <div className="relative z-10 -mt-[60px] flex h-[120px] w-[120px] items-center justify-center border border-primary/50 bg-black shadow-[0_0_20px_rgba(255,59,59,0.2)]">
+                      <span className="font-display text-4xl font-black text-primary">
                         {featured.data.player.short_name?.slice(0, 2).toUpperCase() ?? "??"}
                       </span>
                     </div>
@@ -201,7 +201,7 @@ function Dashboard() {
                 </div>
                 <ScrollReveal direction="up" delay={400}>
                   <div className="mt-lg flex items-start gap-3 border border-primary/20 bg-primary-container/10 p-md">
-                    <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary glow-pulse" />
+                    <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <p className="font-mono text-xs leading-relaxed text-on-surface-variant/80">
                       <span className="font-bold text-primary">ANALYSIS:</span>{" "}
                       {featured.data.summary.appearances} logged appearances ·{" "}
